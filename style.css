@@ -1,0 +1,772 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+    --cafe-oscuro: #695551;
+    --taupe-oscuro: #938678;
+    --taupe-medio: #a6917f;
+    --beige: #c9b9a8;
+
+    --fondo: #f5f0eb;
+    --fondo-claro: #faf8f5;
+    --blanco: #ffffff;
+    --borde: #ded4ca;
+
+    --texto: #695551;
+    --texto-suave: #938678;
+
+    --sombra: 0 10px 30px rgba(105, 85, 81, 0.10);
+    --radio: 18px;
+}
+
+
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Quicksand", sans-serif;
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(166, 145, 127, 0.10),
+            transparent 35%
+        ),
+        var(--fondo);
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contenedor {
+    width: min(1120px, 92%);
+    margin: auto;
+}
+
+
+/* =========================
+   BARRA DE NAVEGACIÓN
+========================= */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(250, 248, 245, 0.96);
+    backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid var(--borde);
+}
+
+.nav-contenido {
+    width: min(1120px, 92%);
+    margin: auto;
+
+    min-height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--cafe-oscuro);
+
+    font-size: 0.92rem;
+    font-weight: 700;
+
+    padding: 9px 14px;
+    border-radius: 30px;
+
+    transition: 0.25s ease;
+}
+
+
+/* Elemento seleccionado y hover */
+
+.nav-links a:hover,
+.nav-links a.activo {
+    background: var(--taupe-medio);
+    color: white;
+}
+
+
+/* =========================
+   SECCIONES
+========================= */
+
+section {
+    padding: 85px 0;
+    scroll-margin-top: 80px;
+}
+
+
+/* =========================
+   PORTADA
+========================= */
+
+.portada {
+    min-height: 92vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 70px 0;
+}
+
+.portada-contenido {
+    width: min(1050px, 94%);
+    margin: auto;
+
+    background: rgba(250, 248, 245, 0.88);
+
+    border: 1px solid var(--borde);
+    border-radius: 28px;
+
+    padding: 45px 55px;
+
+    box-shadow: var(--sombra);
+}
+
+
+/* Logos */
+
+.logos {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 45px;
+}
+
+.logo {
+    width: 125px;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* Texto portada */
+
+.portada-texto {
+    text-align: center;
+}
+
+.etiqueta {
+    display: inline-block;
+
+    color: var(--taupe-oscuro);
+
+    font-size: 0.85rem;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 16px;
+}
+
+.portada h1 {
+    color: var(--cafe-oscuro);
+
+    font-size: clamp(2.3rem, 5vw, 4.2rem);
+    font-weight: 800;
+
+    line-height: 1.08;
+
+    max-width: 900px;
+    margin: auto;
+}
+
+.portada h2 {
+    margin-top: 25px;
+
+    color: var(--taupe-oscuro);
+
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+
+/* Datos de portada */
+
+.datos {
+    margin-top: 40px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.dato {
+    background: rgba(166, 145, 127, 0.10);
+
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+
+    padding: 18px;
+}
+
+.dato strong {
+    display: block;
+
+    color: var(--taupe-medio);
+
+    font-size: 0.8rem;
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 5px;
+}
+
+.dato span {
+    font-weight: 700;
+}
+
+
+/* =========================
+   TÍTULOS DE SECCIÓN
+========================= */
+
+.seccion-titulo {
+    margin-bottom: 35px;
+}
+
+.seccion-titulo .numero {
+    color: var(--taupe-medio);
+
+    font-size: 0.85rem;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.seccion-titulo h2 {
+    color: var(--cafe-oscuro);
+
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+
+    margin-top: 5px;
+}
+
+.seccion-titulo p {
+    color: var(--texto-suave);
+
+    max-width: 760px;
+
+    margin-top: 10px;
+}
+
+
+/* =========================
+   INTRODUCCIÓN
+========================= */
+
+.introduccion-grid {
+    display: grid;
+
+    grid-template-columns: 1.3fr 0.7fr;
+
+    gap: 25px;
+}
+
+.texto-card,
+.info-card {
+    background: var(--fondo-claro);
+
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+
+    padding: 32px;
+
+    box-shadow: var(--sombra);
+}
+
+.texto-card p {
+    margin-bottom: 17px;
+}
+
+
+/* Tarjeta destacada */
+
+.info-card {
+    background: var(--cafe-oscuro);
+    color: white;
+}
+
+.info-card h3 {
+    color: #f3ebe4;
+
+    font-size: 1.3rem;
+    font-weight: 800;
+
+    margin-bottom: 8px;
+}
+
+.info-card p {
+    color: #e8ddd5;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   CONTENIDO EDITABLE
+========================= */
+
+.contenido-editable {
+    min-height: 180px;
+
+    background: var(--fondo-claro);
+
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+
+    box-shadow: var(--sombra);
+
+    padding: 30px;
+}
+
+
+/* =========================
+   ÍNDICE — UNIDADES
+========================= */
+
+.unidades {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+.unidad-card {
+    background: var(--fondo-claro);
+
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+
+    padding: 28px 23px;
+
+    min-height: 210px;
+
+    box-shadow: var(--sombra);
+
+    transition: 0.25s ease;
+}
+
+.unidad-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--taupe-medio);
+}
+
+.unidad-numero,
+.evidencia-numero {
+    color: var(--taupe-medio);
+
+    font-size: 0.8rem;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.unidad-card h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+
+    margin: 18px 0 10px;
+}
+
+.unidad-card p {
+    color: var(--texto-suave);
+
+    font-size: 0.92rem;
+}
+
+.unidad-link {
+    display: inline-block;
+
+    margin-top: 20px;
+
+    color: var(--taupe-medio);
+
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+
+/* =========================
+   ENCABEZADO DE CADA UNIDAD
+========================= */
+
+.unidad-header {
+    background: var(--cafe-oscuro);
+    color: white;
+
+    border-radius: 24px;
+
+    padding: 38px;
+
+    margin-bottom: 30px;
+
+    box-shadow: var(--sombra);
+}
+
+.unidad-header .numero {
+    color: #d9c9bc;
+
+    font-size: 0.85rem;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.unidad-header h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+
+    margin-top: 4px;
+}
+
+.unidad-header p {
+    color: #e8ddd5;
+
+    margin-top: 8px;
+}
+
+
+/* =========================
+   TEMAS DE LA UNIDAD
+========================= */
+
+.temas {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+
+    margin-bottom: 45px;
+}
+
+.tema-link {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    background: var(--fondo-claro);
+
+    border: 1px solid var(--borde);
+    border-radius: 13px;
+
+    padding: 14px 17px;
+
+    color: var(--cafe-oscuro);
+
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+.tema-link:hover {
+    background: var(--taupe-medio);
+
+    color: white;
+
+    transform: translateX(3px);
+}
+
+.tema-numero {
+    min-width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(166, 145, 127, 0.14);
+
+    border-radius: 50%;
+
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+
+/* =========================
+   EVIDENCIAS
+========================= */
+
+.evidencias {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+}
+
+.evidencia {
+    background: var(--fondo-claro);
+
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+
+    padding: 34px;
+
+    box-shadow: var(--sombra);
+
+    scroll-margin-top: 95px;
+}
+
+.evidencia-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 28px;
+}
+
+.evidencia h3 {
+    color: var(--cafe-oscuro);
+
+    font-size: 1.5rem;
+    font-weight: 800;
+
+    margin-top: 4px;
+}
+
+.subtitulo {
+    font-size: 0.8em;
+}
+
+
+/* Fecha */
+
+.fecha {
+    flex-shrink: 0;
+
+    background: rgba(166, 145, 127, 0.10);
+
+    color: var(--taupe-medio);
+
+    border-radius: 30px;
+
+    padding: 7px 13px;
+
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+
+/* Contenido de evidencia */
+
+.evidencia-contenido {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.apartado h4 {
+    color: var(--taupe-medio);
+
+    font-size: 0.9rem;
+    font-weight: 800;
+
+    margin-bottom: 7px;
+}
+
+.apartado p {
+    color: var(--texto-suave);
+
+    font-size: 0.94rem;
+
+    min-height: 55px;
+}
+
+
+/* =========================
+   BOTÓN PDF
+========================= */
+
+.boton-pdf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 25px;
+
+    padding: 12px 20px;
+
+    background: var(--taupe-medio);
+    color: white;
+
+    border-radius: 30px;
+
+    font-weight: 800;
+    font-size: 0.9rem;
+
+    transition: 0.25s ease;
+}
+
+.boton-pdf:hover {
+    background: var(--cafe-oscuro);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   ESPACIO UNIDADES 2, 3 Y 4
+========================= */
+
+.espacio-unidad {
+    min-height: 100px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: var(--cafe-oscuro);
+
+    color: #e2d7cf;
+
+    padding: 35px 0;
+
+    text-align: center;
+}
+
+footer p {
+    font-size: 0.9rem;
+}
+
+footer strong {
+    color: white;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .datos,
+    .unidades {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .introduccion-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .evidencia-contenido {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================
+   CELULAR
+========================= */
+
+@media (max-width: 650px) {
+
+    .nav-contenido {
+        min-height: auto;
+
+        padding: 10px 0;
+    }
+
+    .nav-links {
+        gap: 2px;
+    }
+
+    .nav-links a {
+        font-size: 0.82rem;
+
+        padding: 7px 9px;
+    }
+
+    .portada {
+        padding: 35px 0;
+    }
+
+    .portada-contenido {
+        padding: 30px 22px;
+    }
+
+    .logo {
+        width: 95px;
+        height: 65px;
+    }
+
+    .portada h1 {
+        font-size: 2.3rem;
+    }
+
+    .datos,
+    .unidades,
+    .temas {
+        grid-template-columns: 1fr;
+    }
+
+    .evidencia {
+        padding: 25px 20px;
+    }
+
+    .evidencia-top {
+        flex-direction: column;
+    }
+
+    .fecha {
+        align-self: flex-start;
+    }
+
+    .unidad-header {
+        padding: 28px 22px;
+    }
+}
